@@ -3,17 +3,23 @@ package com.commit451.pixeladjustor.sample
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
+import android.widget.ImageView
+import android.widget.TextView
 
 import com.commit451.pixeladjuster.PixelAdjuster
 
 import androidx.appcompat.app.AppCompatActivity
-import kotlinx.android.synthetic.main.activity_main.*
 
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        val textKotlin = findViewById<TextView>(R.id.textKotlin)
+        val imageKotlin = findViewById<ImageView>(R.id.imageKotlin)
+        val textNdk = findViewById<TextView>(R.id.textNdk)
+        val imageNdk = findViewById<ImageView>(R.id.imageNdk)
 
         val opts = BitmapFactory.Options()
         opts.inMutable = true
