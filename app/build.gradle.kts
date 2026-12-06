@@ -4,12 +4,16 @@ plugins {
 
 android {
     namespace = "com.commit451.pixeladjustor.sample"
-    compileSdk = 36
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
 
     defaultConfig {
         applicationId = "com.commit451.pixeladjustor.sample"
-        minSdk = 21
-        targetSdk = 36
+        minSdk = libs.versions.appMinSdk.get().toInt()
+        targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1
         versionName = "1.0"
     }
@@ -30,10 +34,15 @@ android {
     }
 
     lint {
-        abortOnError = false
+        abortOnError = true
     }
 }
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
 
 dependencies {
     implementation(libs.appcompat)
